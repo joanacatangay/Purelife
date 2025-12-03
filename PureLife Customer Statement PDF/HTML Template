@@ -1,0 +1,526 @@
+<?xml version="1.0"?>
+<!DOCTYPE pdf PUBLIC "-//big.faceless.org//report" "report-1.1.dtd">
+<#if record??>
+  <pdf>
+
+    <head>
+      <#if .locale=="ru_RU">
+        <link name="verdana" type="font" subtype="opentype" src="${nsfont.verdana}" src-bold="${nsfont.verdana_bold}"
+          bytes="2" />
+      </#if>
+      <macrolist>
+        <macro id="nlheader">
+          <table class="header" style="width: 100%; padding:0px; margin:0px; font-family:Helvetica;">
+
+            <tr>
+              <td>
+                <table style="width:100%;">
+
+                  <tr>
+                    <td height="65" width="58%" valign="bottom" align="left" style="padding-bottom:10px;"><img
+                        src="https://4083847-sb1.app.netsuite.com/core/media/media.nl?id=14200710&amp;c=4083847_SB1&amp;h=EN4brfP4AZb8qvG1CcNLnq9DmHC3RYsz59K1Wp3bfTjub637"
+                        width="160" height="24" /></td>
+                    <td valign="middle" align="middle" width="30%"><img
+                        src="https://4083847-sb1.app.netsuite.com/core/media/media.nl?id=11707648&amp;c=&amp;h=wdvlqfb2FhhMVxEJg_lmUnnF6uG_Y5f7y3JS7jq2uR_vCyVk"
+                        width="130" height="33" /></td>
+                    <!--Top_Logo.png!-->
+                    <td valign="bottom" align="right" style="padding-bottom:12px;"><img
+                        src="https://4083847-sb1.app.netsuite.com/core/media/media.nl?id=11707647&amp;c=&amp;h=NsPJudVGGJ7sF3XzkvnXOGIFqnsX6XbS-1aL54ejOJPQQc1-"
+                        height="38" width="85" /></td>
+
+                  </tr>
+                </table>
+              </td>
+
+            </tr>
+
+          </table>
+          <table cellspacing="0" style="width: 100%; height:2px;">
+            <tr>
+              <td class="hr_line"></td>
+            </tr>
+          </table>
+        </macro>
+        <macro id="nlfooter">
+          <table cellspacing="0" class="footer" style="width: 100%;">
+            <tr>
+              <td align="right" style="width: 50%;">&nbsp;</td>
+              <td align="center">Date: ${record.trandate?replace("/","-")}</td>
+              <td align="center">STATEMENT: ${customer.entityid}</td>
+              <td align="right">Page
+                <pagenumber /> of
+                <totalpages />
+              </td>
+            </tr>
+          </table>
+        </macro>
+      </macrolist>
+      <style type="text/css">
+        * {
+          <#if .locale=="zh_CN">font-family: Helvetica;
+          <#elseif .locale=="zh_TW">font-family: Helvetica;
+          <#elseif .locale=="ja_JP">font-family: Helvetica;
+          <#elseif .locale=="ko_KR">font-family: Helvetica;
+          <#elseif .locale=="th_TH">font-family: Helvetica;
+          <#else>font-family: Helvetica;
+          </#if>
+        }
+
+        table {
+          font-size: 9pt;
+          table-layout: fixed;
+          font-family: Helvetica;
+        }
+
+        th {
+          font-weight: bold;
+          font-size: 9pt;
+          vertical-align: middle;
+          padding: 5px 6px 3px;
+          color:rgb(5, 3, 3);
+        }
+
+        td {
+          padding: 4px 6px;
+        }
+
+        td p {
+          align: left
+        }
+
+        b {
+          font-weight: bold;
+          color: #333333;
+        }
+
+        table.header td {
+          padding: 0px;
+          font-size: 10pt;
+        }
+
+        table.footer td {
+          padding: 0px;
+          font-size: 8pt;
+        }
+
+        table.itemtable th {
+          padding-bottom: 10px;
+          padding-top: 10px;
+        }
+
+        table.body td {
+          padding-top: 2px;
+        }
+
+        table.total {
+          page-break-inside: avoid;
+        }
+
+        tr.totalrow {
+          background-color: #e3e3e3;
+          line-height: 200%;
+        }
+
+        td.totalboxtop {
+          font-size: 12pt;
+          background-color: #e3e3e3;
+        }
+
+        td.addressheader {
+          font-size: 8pt;
+          padding-top: 6px;
+          padding-bottom: 2px;
+        }
+
+        td.totalboxmid {
+          font-size: 28pt;
+          padding-top: 20px;
+          background-color: #e3e3e3;
+        }
+
+        td.totalboxbot {
+          background-color: #e3e3e3;
+          font-weight: bold;
+        }
+
+        span.number {
+          font-size: 16pt;
+        }
+
+        span.itemname {
+          font-weight: bold;
+          line-height: 150%;
+        }
+
+        hr {
+          width: 100%;
+          color: #d3d3d3;
+          background-color: #d3d3d3;
+          height: 1px;
+        }
+
+        span.title {
+          font-size: 55pt;
+          font-weight: bold;
+          color: #000000;
+          text-align: left;
+          font-family: '';
+        }
+
+        td.logo {
+          width: 25%;
+          text-align: right;
+        }
+
+        td.address {
+          font-size: 8pt;
+          width: 15%;
+          text-align: left;
+          padding-top: 7pt;
+
+        }
+
+        hr.h_line {
+          width: 100%;
+          color: #000;
+          background-color: #000;
+          height: 4px;
+        }
+
+        td.hr_line {
+          width: 100%;
+          border-top: 3px solid #000;
+        }
+
+        td.hr_line2 {
+          width: 100%;
+          border-bottom: 2px solid #ccc;
+          margin-top: 1px;
+          background-color: black;
+          height: 1px;
+        }
+
+        td.price_lavel {
+          font-size: 14pt;
+          color: #000000;
+          text-align: left;
+          width: 20%;
+          border-left: 1px solid #000;
+        }
+
+        td.price_lavel_img {
+          text-align: center;
+          width: 15%;
+        }
+
+        table.middle_header {
+          color: #fff;
+          font-family: arial: font-size:14pt;
+          font-weight: bold;
+          background-color: #000;
+          margin-top: 1%;
+          margin-bottom: 1%
+        }
+        .bottom-spacer {
+          height: 330px;
+        }
+
+        .aging-summary {
+          page-break-inside: avoid; /* Prevents splitting across pages */
+          margin-bottom: 20px; /* Space above footer */
+        }
+        
+      </style>
+    </head>
+
+    <body header="nlheader" header-height="87px" footer="nlfooter" padding="0.5in 0.4in 0.5in 0.4in" size="Letter"
+      style="padding-top:0px; margin-top:0px; font-family:Helvetica;">
+
+      <#assign catalogPrice=0 />
+      <#assign totalQty=0 />
+      <#assign totalCatalogPrice=0 />
+
+      <#if record.status=="Voided">
+        <table class="header" style="padding:0px; margin:0px; top:0; font-family:Helvetica;">
+          <tr>
+            <td>
+              <div rotate="-45" font-size="240pt"
+                style="vertical-align:middle; position: absolute; z-index: 17; top:-180; left:12; opacity: 0.1; font-weight:bold; color:#ccc; transform:rotate(-45deg); font-family:Helvetica;padding:0px; margin:2px;">
+                <br /> VOID </div>
+            </td>
+          </tr>
+        </table>
+      </#if>
+      <!--<table class="header" style="width: 100%; padding:0px; margin:0px; font-family:Helvetica; padding:0px; margin:0px;">
+                  	  <tr><td height="15">&nbsp;</td></tr>	
+              <tr>
+                        <td>
+                    <table style="width:100%;">
+                     
+                      <tr>
+                      	<td height="65" width="66%" valign="bottom" align="left" style="padding-bottom:10px;"><img src="https://4083847.app.netsuite.com/core/media/media.nl?id=11707649&amp;c=4083847&amp;h=Azv2ed9qkXpmW8OUwWmanU1jP2A6439knfKJLjTn9M6vtJoV" width="215" height="35"/></td>
+                          <td valign="middle" align="middle"><img src="https://4083847.app.netsuite.com/core/media/media.nl?id=11707648&amp;c=4083847&amp;h=wdvlqfb2FhhMVxEJg_lmUnnF6uG_Y5f7y3JS7jq2uR_vCyVk" width="146" height="48" /></td>
+                          <td valign="bottom" align="right" style="padding-bottom:12px;"><img src="https://4083847.app.netsuite.com/core/media/media.nl?id=11707647&amp;c=4083847&amp;h=NsPJudVGGJ7sF3XzkvnXOGIFqnsX6XbS-1aL54ejOJPQQc1-" height="38" width="85" /></td>
+                      </tr>
+                        </table>
+                          </td>
+	</tr>
+     </table>
+                          <table style="width: 100%;"><tr>
+                   <td class="hr_line"></td></tr>
+     </table>!-->
+      <table cellspacing="2" class="header" style="width: 100%; font-size:10pt; font-family:Helvetica;margin:0px;">
+        <tr>
+          <td valign="top" align="left" style="width:45%; padding-left:20px; font-size:10pt; font-family:Helvetica;">
+            <table cellspacing="0" cellpadding="0">
+              <tr>
+                <td> <b style="font-size:12pt; font-family:Helvetica;"> PLEASE REMIT PAYMENTS TO:</b></td>
+              </tr>
+              <tr>
+                <td height="1"></td>
+              </tr>
+              <tr>
+                <td style="font-size:9pt; font-family:Helvetica;">PureLife Dental<br/>
+ P.O. Box 150509<br/>
+ Ogden, UT 84415</td>
+              </tr>
+            </table>
+          </td>
+          <td align="left" valign="top"
+            style="width:25%; border-left:1px solid #000; padding-left:15px; font-size:9pt; font-family:Helvetica;">
+            <table style="font-family:Helvetica" cellspacing="0" cellpadding="0">
+              <tr>
+                <td> <b style="font-size:11pt; font-family:Helvetica;">PAY BY PHONE:</b></td>
+              </tr>
+              <tr>
+                <td> Pay by card: 877-777-3303<br />We accept VISA, MC and <br />American Express</td>
+              </tr>
+
+            </table>
+          </td>
+
+          <td rowspan="2" valign="top" align="left" style="width:30%; border-left:1px solid #000;">
+            <table style="width: 100%; font-size:8pt; font-family:Helvetica">
+              <tr>
+                <td colspan="2" style="height:10px;"></td>
+              </tr>
+              <tr width="100%">
+                <td colspan="2">
+                  <table style="width:100%; height:10px;">
+                    <tr>
+                      <td align="left" style="padding-left:10px; width:70px; width:70px;"><img
+                          src="https://4083847-sb1.app.netsuite.com/core/media/media.nl?id=12894279&amp;c=&amp;h=nbDnMc6bL7vHeKFSQlyKCAmULEWTfkVPpwkhraj0GFML8zTG"
+                          style="width:50px; height:50px;" align="center" /></td>
+                      <td align="left" valign="middle;">
+                        <b style="font-size:11pt; text-align:center;"> PAY ONLINE: </b> <br /><span
+                          style="font-size:10px;">billing.purelifedental.com <br /> or scan QR code </span></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="height:8px;"></td>
+              </tr>
+              <#assign url=record.memo />
+
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <table height="2" style="width: 100%; mnargin-top:2px;" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="border-bottom:1px solid #000"></td>
+        </tr>
+      </table>
+
+        <table style="width: 100%; height:10px;" cellspacing="0" cellpadding="0">
+        <tr>
+          <td></td>
+        </tr>
+      </table>
+
+      <table style="width: 100%;" cellspacing="0" cellpadding="0">
+        <tr>
+          <td valign="top" style="width: 55%;">
+             <table style="width: 90%;" cellspacing="0" cellpadding="0" align="center">
+              <tr><td style="height:10px;"></td></tr>
+                <tr><td> <b style="font-size:16pt; font-family:Helvetica;">BILL TO:</b></td></tr>
+                 <tr><td style="height:6px;"></td></tr>
+                <tr><td style="font-size:9pt; font-family:Helvetica;">${record.billaddress}</td></tr>
+             </table>
+          </td>
+          <td valign="top" style="width: 20%; border-left:0.4px solid #000;">
+             <table style="width: 90%;" align="center" cellspacing="0" cellpadding="0">
+              <tr><td style="height:10px;"></td></tr>
+                <tr><td> <b style="font-size:11pt; font-family:Helvetica;">CUSTOMER ID:</b></td></tr>
+                <tr><td style="font-size:9pt; font-family:Helvetica;">${customer.entityid}</td></tr>
+                 <tr><td style="height:20px; border-bottom:0.4px solid #000;"></td></tr>
+                  <tr><td style="height:6px;"></td></tr>
+                  <tr><td> <b style="font-size:11pt; font-family:Helvetica;">DATE:</b></td></tr>
+                  <tr><td style="font-size:9pt; font-family:Helvetica;">${record.trandate?replace("/","-")}</td></tr>
+             </table>
+          </td>
+          <td valign="top" style="width: 25%; border-left:0.4px solid #000;">
+            <table style="width: 90%;" align="center" cellspacing="0" cellpadding="0">
+             <tr><td style="height:10px;"></td></tr>
+              <tr><td>
+          <p style="font-size:7pt; text-align:left">Invoices that are over 30 days past
+            due will be subject to a 1.5% monthly
+            finance and administration fee. We
+            reserve the right to automatically
+            charge the credit card on file for any
+            invoices 60 days overdue</p>
+            </td></tr>
+             </table>
+          </td>
+        </tr>
+
+
+      </table>
+
+            <!-- Spacer to push transaction table to bottom -->
+            <!-- <div class="bottom-spacer"></div> -->
+     
+      <table style="width: 100%;">
+        <tr>
+          <td style="height:0.2px;"></td>
+        </tr>
+      </table>
+
+      <table style="width: 100%; text-align:left;">
+        <thead style="margin-top:1px;">
+          <tr>
+            <th valign="middle"
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:5px;">
+              DATE</th>
+            <th valign="middle"
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              DOC #</th>
+            <th valign="middle"
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              PO #</th>
+            <th valign="middle"
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              AMOUNT</th>
+            <th valign="middle"
+              style="width:16%; height:35px;color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              PAYMENT</th>
+            <th valign="middle"
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              BALANCE</th>
+          </tr>
+        </thead>
+        <#list record.lines as line>
+    <tr>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.datecol?replace("/","-")}
+      </td>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.description}
+      </td>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.otherrefnum}
+      </td>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.charge}
+      </td>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+      ${line.payment}
+      </td>
+      <td valign="middle"
+        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.balance}
+      </td>
+    </tr>
+    <tr>
+      <td colspan="6" style="border-top: 0.4px solid #000;"></td>
+    </tr>
+</#list>
+
+      </table>
+
+
+<div class="bottom-spacer"></div>
+      <table class="aging-summary" style="width: 100%; margin-top: 10px;">
+        <tr>
+          <th style="border-right:0.4px solid #000; padding-left:10px;">${record.aging1@label}</th>
+          <th style="border-right:0.4px solid #000; padding-left:10px;">${record.aging2@label}</th>
+          <th style="border-right:0.4px solid #000; padding-left:10px;">${record.aging3@label}</th>
+          <th style="border-right:0.4px solid #000; padding-left:10px;">${record.aging4@label}</th>
+          <th style="border-right:0.4px solid #000; padding-left:10px;">${record.aging5@label}</th>
+          <th style="padding-left:10px;">${record.agingbal@label}</th>
+        </tr>
+        <tr>
+          <td style="border-right:0.4px solid #000; padding-left:10px;">${record.aging1}</td>
+          <td style="border-right:0.4px solid #000; padding-left:10px;">${record.aging2}</td>
+          <td style="border-right:0.4px solid #000; padding-left:10px;">${record.aging3}</td>
+          <td style="border-right:0.4px solid #000; padding-left:10px;">${record.aging4}</td>
+          <td style="border-right:0.4px solid #000; padding-left:10px;">${record.aging5}</td>
+          <td style="padding-left:10px;">${record.agingbal}</td>
+        </tr>
+      </table>
+          <table style="width: 100%; margin-top:10px;" cellspacing="0" cellpadding="0">
+         
+        <tr>
+          <td style="border-top:1.3px solid #000;"></td>
+        </tr>
+      </table>
+     <!-- <#if preferences.RETURNFORM && remittanceSlip??>
+
+        <hr />
+        <div class="remittanceSlip">
+          <table style="width: 100%; margin-top: 10px;">
+            <tr>
+              <td><span class="nameandaddress">${companyInformation.companyName}</span></td>
+              <td align="right"><span class="number">${remittanceSlip@title}</span></td>
+            </tr>
+          </table>
+
+          <table style="width: 100%; margin-top: 10px;">
+            <tr>
+              <th>${remittanceSlip.customername@label}</th>
+              <th>${record.trandate@label}</th>
+              <th>${record.amountDue@label}</th>
+              <th>${remittanceSlip.amountPaid@label}</th>
+            </tr>
+            <tr>
+              <td>${companyInformation.addressText}</td>
+              <td>${record.trandate}</td>
+              <td align="right">${record.amountDue}</td>
+              <td>&nbsp;</td>
+            </tr>
+          </table>
+
+
+
+          <table style="width: 100%; margin-top: 10px;">
+            <tr>
+              <th>${remittanceSlip.ccinfo@label}</th>
+              <th>${remittanceSlip.companyaddress@label}</th>
+            </tr>
+            <tr>
+              <td>${remittanceSlip.ccinfo}</td>
+              <td>${companyInformation.addressText}</td>
+            </tr>
+          </table>
+        </div>
+      </#if>-->
+    </body>
+  </pdf>
+  <#else>
+    <pdf>
+
+      <head></head>
+
+      <body>
+
+        <p>Multi currency customer setting was detected. Please use Multi Currency Advanced Printing Template</p>
+      </body>
+    </pdf>
+</#if>

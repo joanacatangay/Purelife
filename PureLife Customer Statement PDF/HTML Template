@@ -392,54 +392,61 @@
         <thead style="margin-top:1px;">
           <tr>
             <th valign="middle"
-              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:5px;">
+              style="width:14%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:5px;">
               DATE</th>
             <th valign="middle"
-              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              style="width:14%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
               DOC #</th>
             <th valign="middle"
-              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              style="width:14%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
               PO #</th>
             <th valign="middle"
-              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              style="width:14%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
               AMOUNT</th>
             <th valign="middle"
-              style="width:16%; height:35px;color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
               PAYMENT</th>
             <th valign="middle"
-              style="width:16%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              style="width:14%; height:35px;color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px;">
+              AMOUNT DUE</th>
+            <th valign="middle"
+              style="width:14%; height:35px; color:#fff; font-family:arial: font-size:14pt; font-weight:bold; background-color:#000; margin-bottom:1%; padding-left:3px; text-align:right;">
               BALANCE</th>
           </tr>
         </thead>
         <#list record.lines as line>
     <tr>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
         ${line.datecol?replace("/","-")}
       </td>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
         ${line.description}
       </td>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
         ${line.otherrefnum}
       </td>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
         ${line.charge}
       </td>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
       ${line.payment}
       </td>
       <td valign="middle"
-        style="width:16%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
+        ${line.amountremaining}
+      </td>
+      <td valign="middle"
+        style="width:14%;font-family:Helvetica; padding-top:7px; padding-bottom:4px; padding-left:5px;">
         ${line.balance}
       </td>
     </tr>
     <tr>
-      <td colspan="6" style="border-top: 0.4px solid #000;"></td>
+      <td colspan="7" style="border-top: 0.4px solid #000;"></td>
     </tr>
 </#list>
 
@@ -475,7 +482,7 @@
 
         <hr />
         <div class="remittanceSlip">
-          <table style="width: 100%; margin-top: 10px;">
+          <table style="width: 100%; margin-top: 10px%;">
             <tr>
               <td><span class="nameandaddress">${companyInformation.companyName}</span></td>
               <td align="right"><span class="number">${remittanceSlip@title}</span></td>
